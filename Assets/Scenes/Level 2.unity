@@ -903,9 +903,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 644330609}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c1de9d103ad2b94cac2566f5bf64261, type: 3}
+  m_Script: {fileID: 11500000, guid: b37a62af26b9d8145ba24ceb4106c0a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  deathAudio: {fileID: 349133922}
 --- !u!1 &659408701
 GameObject:
   m_ObjectHideFlags: 0
