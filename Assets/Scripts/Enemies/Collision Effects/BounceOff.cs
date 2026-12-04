@@ -15,11 +15,24 @@ public class BounceOff : MonoBehaviour
     private Rigidbody2D playerRb;
     [Range(0, 80.0f)] [SerializeField] private float bounceStrength = 40.0f;
 
+    void Awake()
+    {
+        if (headCheck == null)
+        {
+            Transform head = transform.Find("HeadCheck");
+            if (head != null) headCheck = head.gameObject;
+        }
+
+        if (whatIsPlayer.value == 0)
+        {
+            whatIsPlayer = LayerMask.GetMask("Player");
+        }
+    }
+
     // Start is called before the first frame update
     // Ganti void Start() di BounceOff.cs
     void Start()
     {
-        // Mencari berdasarkan Tag "Player" yang sudah Anda set di Unity
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj != null)
         {
@@ -29,6 +42,9 @@ public class BounceOff : MonoBehaviour
         {
             Debug.LogError("BounceOff: Objek dengan Tag 'Player' tidak ditemukan!");
         }
+
+        if (bounceAudio == null)
+            bounceAudio = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -61,22 +77,25 @@ public class BounceOff : MonoBehaviour
 
     private void BounceUp()
     {
-        // Velocity must be zeroed out before adding force as it produces
-        // extreme unexpected results when bouncing up.
-        playerRb.velocity = Vector2.zero;
-        playerRb.AddForce(Vector2.up * bounceStrength, ForceMode2D.Impulse);
-        
-        // Ganti .Play() dengan .PlayOneShot()
-        if (bounceAudio != null) bounceAudio.PlayOneShot(bounceAudio.clip);
+        if (playerRb != null)
+        {
+            playerRb.velocity = Vector2.zero;
+            playerRb.AddForce(Vector2.up * bounceStrength, ForceMode2D.Impulse);
+        }
+
+        if (bounceAudio != null && bounceAudio.clip != null)
+        {
+            bounceAudio.Play();
+        }
     }
 
     private void KillSelf()
-{
-    // Matikan collider/sprite agar musuh hilang, tapi audio tetap bunyi
-    GetComponent<Collider2D>().enabled = false;
-    GetComponent<SpriteRenderer>().enabled = false;
-    Destroy(this.gameObject, 1.0f); // Hancurkan setelah 1 detik
-}
+    {
+        InGameUIController.AddScore(100); // Tambah Score loncat musuh
+        GetComponent<Collider2D>().enabled = false;
+        GetComponent<SpriteRenderer>().enabled = false;
+        Destroy(this.gameObject, 1.0f);
+    }
 
     private void DisableKnockBack()
     {

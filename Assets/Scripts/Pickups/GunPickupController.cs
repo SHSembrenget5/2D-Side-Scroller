@@ -59,14 +59,18 @@ public class GunPickupController : MonoBehaviour
 
     /* ====================== Collision ====================== */
 
+    public AudioSource pickupAudio;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         
         if(collision.tag == "Player" && isPlayerTouching == false)
         {
+            if (pickupAudio != null) pickupAudio.Play();
+            
             GameObject player = collision.gameObject;
             player.GetComponent<PlayerController>().UpdateAnimationAndSprite();
-            Destroy(this.gameObject);
+            Destroy(this.gameObject, pickupAudio != null ? pickupAudio.clip.length : 0f);
             isPlayerTouching = true;
         }
 

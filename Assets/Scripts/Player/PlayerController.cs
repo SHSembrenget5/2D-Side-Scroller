@@ -114,10 +114,12 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            if (deathAudio != null)
+            // Matikan input player
+            DisablePlayer();
+
+            if (deathAudio != null && deathAudio.clip != null)
             {
                 deathAudio.PlayOneShot(deathAudio.clip);
-                // Jeda sesuai durasi audio agar tidak terpotong
                 Invoke("RestartLevel", deathAudio.clip.length);
             }
             else
@@ -127,6 +129,14 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void DisablePlayer()
+    {
+        movementScript.enabled = false;
+        shootScript.enabled = false;
+        GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+        GetComponent<Rigidbody2D>().simulated = false; // Berhenti total
+    }
+
     private void KillPlayer()
     {
         Destroy(this.gameObject);
@@ -134,6 +144,7 @@ public class PlayerController : MonoBehaviour
 
     private void RestartLevel()
     {
+        InGameUIController.SaveScoreIfBest();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name, LoadSceneMode.Single);
     }
 

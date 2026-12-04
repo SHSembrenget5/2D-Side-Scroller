@@ -137,6 +137,8 @@ public class LevelTwoEventSystem : MonoBehaviour
         {
             GameObject bee = Instantiate(yellowBee, spawn.transform);
             YellowBeeBehaviour beeScript = bee.GetComponent<YellowBeeBehaviour>();
+            AudioSource source = bee.AddComponent<AudioSource>();
+            source.clip = Resources.Load<AudioClip>("NamaFileSound");
 
             //Correct fly direction if needed
             StopCoroutine(beeScript.Behave());

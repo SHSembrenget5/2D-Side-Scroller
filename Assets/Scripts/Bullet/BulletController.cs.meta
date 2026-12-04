@@ -3,7 +3,9 @@ guid: 208f2f5f14143f14fb98b8099d40b5b8
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - rb: {instanceID: 0}
+  - HitSound: {fileID: 8300000, guid: 8fdfbb6a53451d94f81686de8a06d186, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

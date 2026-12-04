@@ -146,5 +146,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 1774244139374540969}
   bulletSpeed: 40
+  HitSound: {fileID: 8300000, guid: 8fdfbb6a53451d94f81686de8a06d186, type: 3}
   maxBulletLifeSpan: 1.25
   currentLifeSpan: 0

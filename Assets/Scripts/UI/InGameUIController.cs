@@ -8,28 +8,54 @@ public class InGameUIController: MonoBehaviour
 
     public GameObject healthContainer;
     public GameObject ammoContainer;
+    public TMP_Text scoreText;
+
+    public static int score = 0;
 
     private int health = 0;
     private int ammoCount = 0;
     private GameObject player;
     private PlayerController playerController;
 
-    // Start is called before the first frame update
     void Start()
     {
+        score = 0; // Reset score per level
         player = GameObject.Find("Player");
-        playerController = player.GetComponent<PlayerController>();
+        if (player != null) playerController = player.GetComponent<PlayerController>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         UpdatePlayerInfo();
 
-        if (healthContainer.transform.childCount != health) MaintainHealthMeter();
-        if (ammoContainer.activeSelf) MaintainAmmoCountMeter();
+        if (healthContainer != null && healthContainer.transform.childCount != health) MaintainHealthMeter();
+        if (ammoContainer != null && ammoContainer.activeSelf) MaintainAmmoCountMeter();
 
         ShowAmmoCount();
+        UpdateScoreDisplay();
+    }
+
+    private void UpdateScoreDisplay()
+    {
+        if (scoreText != null)
+        {
+            scoreText.text = "Score: " + score;
+        }
+    }
+
+    public static void AddScore(int amount)
+    {
+        score += amount;
+    }
+
+    public static void SaveScoreIfBest()
+    {
+        int best = PlayerPrefs.GetInt("BestScore", 0);
+        if (score > best)
+        {
+            PlayerPrefs.SetInt("BestScore", score);
+            PlayerPrefs.Save();
+        }
     }
 
     private void ShowAmmoCount()

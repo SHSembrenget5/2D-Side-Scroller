@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class BulletController : MonoBehaviour
+
 {
 
     public Rigidbody2D rb;
     public float bulletSpeed = 40.0f;
+    public AudioClip HitSound;
     [Range(0, 5.0f)] public float maxBulletLifeSpan = 3.0f;
 
     [SerializeField] private float currentLifeSpan = 0.0f;
@@ -37,6 +39,11 @@ public class BulletController : MonoBehaviour
 
         if(tagCollection.Contains(collision.tag))
         {
+            InGameUIController.AddScore(100);
+            if (HitSound != null) 
+            {
+                AudioSource.PlayClipAtPoint(HitSound, transform.position, 10.0f);
+            }
             Destroy(collision.gameObject);
             Destroy(this.gameObject);
         }

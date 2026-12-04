@@ -5,15 +5,22 @@ using UnityEngine.SceneManagement;
 
 public class DeathBorder : MonoBehaviour
 {
-    public AudioSource deathAudio; // Pastikan assign AudioSource di Inspector
+    
+    public AudioSource deathAudio; 
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.tag == "Player")
         {
-            if (deathAudio != null)
+            // Matikan pergerakan player
+            var player = collision.GetComponent<PlayerController>();
+            if (player != null) {
+                player.enabled = false;
+                collision.GetComponent<Rigidbody2D>().simulated = false;
+            }
+
+            if (deathAudio != null && deathAudio.clip != null)
             {
-                // Play audio, lalu restart setelah durasi audio
                 deathAudio.PlayOneShot(deathAudio.clip);
                 Invoke("RestartLevel", deathAudio.clip.length);
             }
