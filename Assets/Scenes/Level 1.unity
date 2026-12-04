@@ -1444,6 +1444,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Death Border
       objectReference: {fileID: 0}
+    - target: {fileID: 1125154317107273866, guid: 92afb9137d7a2024eb3708ae5c4f2d8d, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 7975791108473117877, guid: 92afb9137d7a2024eb3708ae5c4f2d8d, type: 3}
       propertyPath: m_RootOrder
       value: 8
@@ -1488,7 +1492,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 102111523545837602, guid: 92afb9137d7a2024eb3708ae5c4f2d8d, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 92afb9137d7a2024eb3708ae5c4f2d8d, type: 3}
 --- !u!1001 &1071351762
 PrefabInstance:
@@ -11637,6 +11642,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2192752616098829049, guid: b53417e9aa035b148b53ae1585de012d, type: 3}
   m_PrefabInstance: {fileID: 1560476811}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1683178791 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 257634326579243589, guid: a9dbd627029154546a51bac20b96570a, type: 3}
+  m_PrefabInstance: {fileID: 808448282}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1755635492
 PrefabInstance:
