@@ -20,4 +20,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Main Menu.unity
     guid: d36cec961822b8a4ca85a69fc2e26aa4
+  - enabled: 1
+    path: Assets/Scenes/Game Over.unity
+    guid: 92d8aff40ca43004b8ad9c884a893c4d
   m_configObjects: {}
